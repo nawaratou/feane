@@ -1,0 +1,190 @@
+*,*::before,*::after {margin: 0;padding: 0;box-sizing: border-box;}
+body { overflow-x: hidden;font-family: Arial, sans-serif;}
+.logo {
+  font-family: 'Dancing Script', cursive;
+  font-size: 32px;
+  font-weight: 700;
+  color: #fff;
+}
+.navbar { padding: 1rem 0; position: relative; z-index: 10;}
+.nav-container { display: flex; align-items: center;justify-content: space-between;position: relative;}
+#menu-toggle { display: none;}
+.menu-btn { width: 30px; height: 22px;display: none;position: relative; cursor: pointer;}
+.menu-btn span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: white;
+  transition: 0.3s;
+}
+.menu-btn .burger {  top: 0;box-shadow: 0 9px 0 white, 0 18px 0 white;}
+.menu-btn .close { top: 9px; opacity: 0;}
+#menu-toggle:checked + .menu-btn .burger { opacity: 0;}
+#menu-toggle:checked + .menu-btn .close { opacity: 1;transform: rotate(45deg);}
+#menu-toggle:checked + .menu-btn .close::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 3px;
+  background: white;
+  transform: rotate(90deg);
+}
+.nav-menu { list-style: none; display: flex; gap: 2rem;}
+.nav-menu a { color: white;text-decoration: none;position: relative;transition: color 0.3s;}
+.nav-menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0;
+  height: 2px;
+  background: #ffc107;
+  transition: 0.3s;
+}
+.nav-menu a:hover,.nav-menu a.active { color: #ffc107;}
+.nav-menu a:hover::after,.nav-menu a.active::after {width: 100%;}
+.desktop-actions,.mobile-actions { display: flex;align-items: center;gap: 1rem;color: white;}
+.desktop-actions button,
+.mobile-actions button {
+  background: #ffc107;
+  border: none;
+  padding: 6px 16px;
+  border-radius: 20px;
+  color: white;
+  cursor: pointer;
+}
+.card {
+  height: 100%;
+}
+.card-body {
+  padding: 2rem 1.5rem !important;
+}
+.card > div:first-child {
+  height: 180px;
+}
+.card-img-top {
+  max-width: 130px;
+  height: auto;
+}
+.card-text {
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.imagé img {
+  width: 125px;                
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;           
+  border: 5px solid #ffc107;
+  transition: all 0.3s;    
+}
+.imagé img:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 0 6px rgba(255, 193, 7, 0.25);
+}
+.image2:hover{
+transform: scale(1.08);
+}
+@media (max-width: 991px) {
+  /* le header peut grandir */
+  header.hero {
+    min-height: auto;
+    position: relative;
+    overflow: hidden;
+  }
+   header.hero .carousel-inner {
+        position: relative;
+    }
+  /* bouton visible */
+  .menu-btn {
+    display: block;
+    z-index: 3000;
+  }
+
+  /* MENU MOBILE : DANS LE FLUX */
+  .nav-menu {
+    position: relative; 
+    width: 100%;
+    margin-top: 1rem;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+
+    background-size: cover;
+    background-position: center;
+
+    transition: max-height 0.6s ease, opacity 0.4s ease;
+  }
+
+  /* MENU OUVERT */
+  #menu-toggle:checked ~ .nav-menu {
+    max-height: 600px; /* ajuste si besoin */
+    opacity: 1;
+    padding: 2rem 0;
+  }
+
+  /* animation items */
+  .nav-menu li {
+    opacity: 0;
+    transform: translateY(15px);
+    transition: all 0.4s ease;
+  }
+
+  #menu-toggle:checked ~ .nav-menu li {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* cascade */
+  .nav-menu li:nth-child(1){transition-delay:.05s}
+  .nav-menu li:nth-child(2){transition-delay:.1s}
+  .nav-menu li:nth-child(3){transition-delay:.15s}
+  .nav-menu li:nth-child(4){transition-delay:.2s}
+  .nav-menu li:nth-child(5){transition-delay:.25s}
+}
+@media (max-width: 991px) {
+  header.hero {
+    min-height: auto;
+    transition: height 0.5s ease;
+    overflow: visible;
+  }
+  .carousel-item > div {
+    background: transparent !important;
+    height: auto !important; 
+    padding: 50px 0; 
+  }
+  #customCarousel .carousel-inner {
+    height: auto;
+  }
+
+  /* Menu normal */
+  .nav-menu {
+    position: relative;
+    width: 100%;
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+
+    transition: max-height 0.6s ease, opacity 0.4s ease;
+    background: transparent;
+  }
+
+  #menu-toggle:checked ~ .nav-menu {
+    max-height: 600px;
+    opacity: 1;
+    padding: 2rem 0;
+  }
+}

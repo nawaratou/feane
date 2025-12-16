@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+  <title>Feane</title>
+
+<style>
+    /* ================= RESET ================= */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow-x: hidden;
+  font-family: Arial, sans-serif;
+}
+html{
+    overflow-x: hidden;
+}
+/* ================= LOGO ================= */
+.logo {
+  font-family: 'Dancing Script', cursive;
+  font-size: 32px;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+}
+
+/* ================= HERO ================= */
+.hero {
+  position: relative;
+  min-height: 90vh;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+  padding: 1.5rem 0;
+  position: relative;
+  z-index: 2000;
+  background: linear-gradient(to right, #0D0E0F, #323739);
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ================= TOGGLE ================= */
+#menu-toggle {
+  display: none;
+}
+
+/* ================= BURGER ================= */
+.menu-btn {
+  width: 30px;
+  height: 22px;
+  position: relative;
+  cursor: pointer;
+  display: none;
+}
+
+.menu-btn span {
+  position: absolute;
+  width: 100%;
+  height: 3px;
+  background: #fff;
+  border-radius: 3px;
+  transition: all 0.5s ease;
+}
+
+.menu-btn .burger { top: 0; }
+.menu-btn .close { bottom: 0; }
+
+#menu-toggle:checked + nav .menu-btn .burger {
+  transform: rotate(45deg);
+  top: 9px;
+}
+
+#menu-toggle:checked + nav .menu-btn .close {
+  transform: rotate(-45deg);
+  bottom: 9px;
+}
+
+/* ================= MENU DESKTOP ================= */
+.nav-menu {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-menu li a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav-menu li a.active {
+  color: #ffc107;
+}/* ================= BURGER ================= */
+.menu-btn {
+  width: 30px;
+  height: 22px;
+  position: relative;
+  cursor: pointer;
+  display: none;
+}
+
+/* Les 2 spans : burger et croix */
+.menu-btn span {
+  position: absolute;
+  width: 100%;
+  height: 3px;
+  background: #fff;
+  border-radius: 3px;
+  transition: all 0.5s ease;
+}
+
+.menu-btn .burger {
+  top: 0;
+}
+
+.menu-btn .close {
+  top: 50%;
+  transform: translateY(-50%) rotate(0deg);
+  opacity: 0; /* croix invisible au départ */
+}
+
+/* Menu ouvert : burger disparaît, croix apparaît */
+#menu-toggle:checked + nav .menu-btn .burger {
+  opacity: 0; /* burger disparaît */
+}
+
+#menu-toggle:checked + nav .menu-btn .close {
+  opacity: 1; /* croix visible */
+  transform: translateY(-50%) rotate(45deg);
+}
+
+#menu-toggle:checked + nav .menu-btn .close::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 3px;
+  background: #fff;
+  top: 0;
+  left: 0;
+  border-radius: 3px;
+  transform: rotate(-90deg);
+}
+
+/* ===== MOBILE & TABLET ===== */
+@media (max-width: 991px) {
+
+  .menu-btn {
+    display: block;
+  }
+
+  nav {
+    perspective: 1200px; 
+  }
+
+  .nav-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+
+    background-image: url('images-feane/hero-bg.jpg');
+    background-size: cover;
+    background-position: center;
+
+    transition:
+      max-height 0.9s ease,
+      opacity 0.5s ease;
+    
+    z-index: 1500;
+    transform: translateY(0) scale(1); /* départ */
+    transform-origin: center top;
+  }
+
+  /* pseudo-élément pour zoom/perspective */
+  .nav-menu::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: inherit;
+    transform: translateZ(0) scale(1);
+    transition: transform 0.9s ease;
+    z-index: -1;
+  }
+
+  /* menu ouvert */
+  #menu-toggle:checked + nav .nav-menu {
+    max-height: 100vh;
+    opacity: 1;
+    padding: 2.5rem 0;
+    transform: translateY(0) scale(1.12); /* légère avance vers l’utilisateur */
+  }
+
+  #menu-toggle:checked + nav .nav-menu::before {
+    transform: translateY(-10px) scale(1.15); /* sort de l’écran */
+  }
+
+  /* items animation */
+  .nav-menu li {
+    transform: translateY(20px);
+    opacity: 0;
+    transition: all 0.6s ease;
+  }
+
+  #menu-toggle:checked + nav .nav-menu li {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  /* cascade animation des items */
+  .nav-menu li:nth-child(1) { transition-delay: 0.05s; }
+  .nav-menu li:nth-child(2) { transition-delay: 0.1s; }
+  .nav-menu li:nth-child(3) { transition-delay: 0.15s; }
+  .nav-menu li:nth-child(4) { transition-delay: 0.2s; }
+  .nav-menu li:nth-child(5) { transition-delay: 0.25s; }
+
+  .mobile-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .mobile-actions button {
+    border: none;
+    padding: 8px 18px;
+    background: #ffc107;
+    border-radius: 30px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+}
+
+/* ===== MAIN PUSH ===== */
+.page-content {
+  transition: transform 0.9s ease;
+}
+
+@media (max-width: 991px) {
+  #menu-toggle:checked ~ .page-content {
+    transform: translateY(350px); /* ajuster selon la taille du menu */
+  }
+}
+
+</style>
+</head>
+
+<body>
+<header class="hero">
+  <!-- TOGGLE GLOBAL -->
+  <input type="checkbox" id="menu-toggle">
+  <nav class="navbar " style=" background: linear-gradient(to right, #0D0E0F, #323739);">
+    <div class="container nav-container">
+
+      <a class="navbar-brand logo" href="#">Feane</a>
+
+      <label for="menu-toggle" class="menu-btn">
+        <span class="burger"></span>
+        <span class="close"></span>
+      </label>
+
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a  href="menu.html">Menu</a></li>
+        <li><a  href="about.html">About</a></li>
+        <li><a class="active" href="contact.html">BookTable</a></li>
+
+        <li class="mobile-actions">
+          <i class="bi bi-person-fill"></i>
+          <i class="bi bi-cart-fill"></i>
+          <i class="bi bi-search"></i>
+          <button>Order Online</button>
+        </li>
+      </ul>
+
+    </div>
+  </nav>
+
+  <main class="page-content">  
+    <section class="container py-5">
+                <h4 class="logo text-black">Book A Table</h4>
+                <div class="row ">
+                 <div class="col-12 col-md-6  p-2">
+                   <div class="w-100 m-auto py-3"> <input type="text" class="w-100 p-2" style="outline: none;" placeholder="Your Name"> </div>
+                    <div class="w-100 m-auto py-3"> <input type="text" class="w-100 p-2" style="outline: none;"placeholder="Phone Number"></div>
+                    <div class="w-100 m-auto py-3"> <input type="email" class="w-100 p-2" style="outline: none;" placeholder="Your Email"></div>
+                    <div class="w-100 m-auto py-3">
+                        <select class="w-100 p-2" style="outline: none;">
+                            <option>How many personn?</option>
+                            <option>1</option>
+                            <option>2</option>
+                            <option>3</option>
+                            <option>4</option>
+                            <option>5</option>
+                            <option>6</option>
+                            <option>7</option>
+                            <option>8</option>
+                            <option>9</option>
+                            <option>10</option>
+                        </select>
+                    </div>
+                    <div class="w-100 m-auto py-3">
+                        <input type="date" class="w-100 p-2" style="outline: none;" name="" value="mm/dd/yyyy" id="">
+                    </div>
+                    <div class="py-3">
+                        <button class="btn btn-warning px-5 rounded-5 text-light ">Book Now</button>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6  p-2">
+                    <div class="w-100 p-2 " style="height: 390px;">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d172086.5957863354!2d2.1184614125915187!3d13.371868418112172!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x11d075640e049f31%3A0x100cb8d915ab5400!2sCodeloccol!5e1!3m2!1sen!2sne!4v1765321335172!5m2!1sen!2sne"
+                            style="border:0;" allowfullscreen="" class="w-100 rounded-3 h-100" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+  </main>
+</header>
+
+    <footer class="container-fluid py-4" style="background-color: #202831;">
+        <section class="container">
+            <div class="row gy-5 text-light">
+
+                <!-- COLONNE 1 -->
+                <div class="col-12 col-md-4 py-4">
+                    <div class="d-flex justify-content-center align-items-center flex-column">
+                        <h6 class="mb-4 fw-bold logo">Contact Us</h6>
+
+                        <div class="d-flex gap-3">
+                            <i class="bi bi-geo-alt-fill fs-6 text-light"></i>
+                            <p class="lh-sm mb-0">Location</p>
+                        </div>
+
+                        <div class="d-flex gap-3">
+                            <i class="bi bi-telephone-fill fs-6 text-light"></i>
+                            <p>+22789242996</p>
+                        </div>
+
+                        <div class="d-flex gap-3">
+                            <i class="bi bi-envelope-fill fs-6 text-light"></i>
+                            <p>hamayacoubanawaratou@gmail.com</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COLONNE 2 -->
+                <div class="col-12 col-md-4 py-4">
+                    <div class="d-flex justify-content-center align-items-center flex-column text-center">
+                        <h6 class="mb-4 fw-bold logo">Feane</h6>
+
+                        <p>
+                            Necessary, making this the first true generator on the Internet.
+                            It uses a dictionary of over 200 Latin words.
+                        </p>
+
+                        <div>
+                            <i
+                                class="fa-brands fa-facebook-f fs-6 border px-2 p-2 rounded-circle bg-white m-1 text-black footer-icon"></i>
+                            <i
+                                class="fa-brands fa-twitter fs-6 border px-2 p-2 rounded-circle bg-white m-1 text-black footer-icon"></i>
+                            <i
+                                class="fa-brands fa-linkedin-in fs-6 border px-2 p-2 rounded-circle bg-white m-1 text-black footer-icon"></i>
+                            <i
+                                class="fa-brands fa-instagram fs-6 border px-2 p-2 rounded-circle bg-white m-1 text-black footer-icon"></i>
+                            <i
+                                class="fa-brands fa-pinterest-p fs-6 border px-2 p-2 rounded-circle bg-white m-1 text-black footer-icon"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COLONNE 3 -->
+                <div class="col-12 col-md-4 py-4">
+                    <div class="d-flex justify-content-center align-items-center flex-column text-center">
+                        <h6 class="mb-4 fw-bold logo">Opening Hours</h6>
+
+                        <div>
+                            <span>Everyday</span>
+                            <p>10.00 AM - 10.00 PM</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="text-light text-center mt-3">
+                <p>&copy; 2025 All Right Reserved By Free html Templates</p>
+                <p>&copy; Distributed By code runner</p>
+            </div>
+        </section>
+    </footer>
+</body>
+</html>
